@@ -3,12 +3,21 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
-// Enable serving static files from "public" folder
+// 1️⃣ Middleware: Log request info
+app.use((req, res, next) => {
+  console.log(`${new Date().toLocaleString()} - ${req.method} ${req.url}`);
+  next(); // Pass control to next middleware/route
+});
+
+// 2️⃣ Middleware: Serve static files from "public"
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Optional: root route to send index.html
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+// 3️⃣ Middleware: Example for JSON parsing (built-in)
+app.use(express.json());
+
+// Route example
+app.get('/hello', (req, res) => {
+  res.send('Hello from /hello route 🚀');
 });
 
 // Start server
